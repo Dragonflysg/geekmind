@@ -1,0 +1,37 @@
+{
+  "created": "2026-01-29T10:48:16.250329",
+  "modified": "2026-01-29T10:50:07.215632",
+  "name": "test",
+  "root": {
+    "children": [
+      {
+        "id": "node_1769654906404_avlkkakui",
+        "label": "accounts",
+        "details": "none for now.",
+        "children": [
+          {
+            "id": "node_1769654963282_8fwlh0p92",
+            "label": "myresource1",
+            "details": "port 9449",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "node_1769654935038_wddfm25tx",
+        "label": "DG",
+        "details": "",
+        "children": []
+      },
+      {
+        "id": "node_1769654940086_v997yp3vg",
+        "label": "New Node",
+        "details": "",
+        "children": []
+      }
+    ],
+    "details": "",
+    "id": "root",
+    "label": "test"
+  }
+}

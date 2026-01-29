@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMap - Project Mapper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-container">
+            <h1 class="app-title">MindMap</h1>
+            <p class="app-subtitle">Project & API Mapper</p>
+            <div class="landing-buttons">
+                <button id="btn-new" class="btn btn-primary">
+                    <span class="btn-icon">+</span>
+                    NEW
+                </button>
+                <button id="btn-load" class="btn btn-secondary">
+                    <span class="btn-icon">&#128193;</span>
+                    LOAD
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Project Modal -->
+    <div id="modal-new" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Mind Map</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label for="new-project-name">Project Name</label>
+                <input type="text" id="new-project-name" placeholder="Enter project name..." autofocus>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-cancel">Cancel</button>
+                <button id="btn-create-project" class="btn btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Project Modal -->
+    <div id="modal-load" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Load Mind Map</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="project-list" class="project-list">
+                    <p class="loading">Loading projects...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mind Map Editor Page -->
+    <div id="editor-page" class="page">
+        <header class="editor-header">
+            <div class="header-left">
+                <button id="btn-back" class="btn btn-icon-only" title="Back to Home">
+                    &#8592;
+                </button>
+                <h1 id="project-title">Project Name</h1>
+            </div>
+            <div class="header-center">
+                <button id="btn-add-child" class="btn btn-small" title="Add Child Node">
+                    + Add Child
+                </button>
+                <button id="btn-delete-node" class="btn btn-small btn-danger" title="Delete Selected Node">
+                    Delete
+                </button>
+            </div>
+            <div class="header-right">
+                <div class="zoom-controls">
+                    <button id="btn-zoom-out" class="btn btn-icon-only" title="Zoom Out">-</button>
+                    <span id="zoom-level">100%</span>
+                    <button id="btn-zoom-in" class="btn btn-icon-only" title="Zoom In">+</button>
+                    <button id="btn-zoom-reset" class="btn btn-icon-only" title="Reset Zoom">&#8634;</button>
+                </div>
+                <button id="btn-save" class="btn btn-primary btn-small">
+                    Save
+                </button>
+            </div>
+        </header>
+
+        <main class="editor-main">
+            <div id="mindmap-container">
+                <svg id="mindmap-svg"></svg>
+            </div>
+
+            <!-- Details Panel -->
+            <div id="details-panel" class="details-panel">
+                <div class="panel-header">
+                    <h3 id="panel-node-title">Node Details</h3>
+                    <button id="btn-close-panel" class="btn btn-icon-only">&times;</button>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label for="node-label">Label</label>
+                        <input type="text" id="node-label" placeholder="Node label...">
+                    </div>
+                    <div class="form-group">
+                        <label for="node-details">Details / Notes</label>
+                        <textarea id="node-details" placeholder="Enter details, API endpoints, notes..."></textarea>
+                    </div>
+                    <button id="btn-apply-changes" class="btn btn-primary">Apply Changes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu">
+        <ul>
+            <li id="ctx-add-child">Add Child Node</li>
+            <li id="ctx-edit">Edit Node</li>
+            <li id="ctx-delete" class="danger">Delete Node</li>
+        </ul>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="{{ url_for('static', filename='js/mindmap.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
